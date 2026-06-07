@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY Portfolio</title>
+    <style>
+        /* ========== GLOBAL STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        /* ========== VARIABLES (CSS Custom Properties) ========== */
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --success: #10b981;
+            --transition: all 0.3s ease;
+        }
+        
+        /* ========== UTILITY CLASSES ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+        
+        /* ========== HEADER & NAVIGATION ========== */
+        .navbar {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+.about {
+    padding: 60px 0;
+    background: rgb(249, 231, 231);
+}
+
+.about-content {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #150303;
+}
+        
+        /* ========== SKILLS SECTION ========== */
+        .skills {
+            padding: 60px 0;
+            background: rgb(228, 216, 216);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-card {
+            background: var(--light);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .skill-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .skill-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* ========== PROJECTS SECTION (CSS Grid) ========== */
+        .projects {
+            padding: 60px 0;
+            background: rgb(234, 220, 220);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: rgb(242, 221, 221);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .project-img {
+            background: var(--primary);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(255, 229, 229);
+            font-size: 3rem;
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* ========== CONTACT FORM ========== */
+        .contact {
+            padding: 60px 0;
+            background: rgb(233, 228, 228);
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #f97c7c;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .error-message {
+            color: red;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar (Semantic HTML) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">My<span>Portfolio</span></div>
+       <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container">
+            <h1>Hi, I'm <span style="color: #60a5fa;">SUMIT KUMAR</span></h1>
+            <p>I build beautiful, responsive websites using HTML, CSS and JavaScript. This portfolio showcases my skills and projects.</p>
+            <a href="#contact" class="btn">Hire Me</a>
+        </div>
+    </header>
+    
+    <!-- About Me Section -->
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+            <p>
+                Hello! My name is Sumit Kumar. I am a Computer Science
+                student and aspiring Full Stack Web Developer.
+                I have a strong interest in creating responsive,
+                user-friendly and modern websites using HTML, CSS,
+                JavaScript and MySQL.
+            </p>
+
+            <br>
+
+            <p>
+                I enjoy learning new technologies and building projects
+                that solve real-world problems. My goal is to become a
+                professional software developer and continuously improve
+                my technical skills through practical experience and
+                internships.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- Skills Section (CSS Flexbox) -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="icon">📄</div>
+                    <h3>HTML5</h3>
+                    <p>Semantic markup, forms, tables, SEO-friendly structure</p>
+                </div>
+                <div class="skill-card">
+                    <div class="icon">🎨</div>
+                    <h3>CSS3</h3>
+                    <p>Flexbox, Grid, Animations, Responsive Design</p>
+                </div>
+                <div class="skill-card">
+                    <div class="icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p> Events, Form Validation</p>
+                </div>
+                <div class="skill-card">
+                    <div class="icon">🗄️</div>
+                    <h3>MySQL</h3>
+                    <p>Database design, CRUD operations, SQL queries</p>
+                </div>
+               
+               <div class="skill-card">
+               <div class="icon">☕</div>
+    <h3>Java</h3>
+    <p>OOP, Collections,Multithreading</p>
+     </div>
+         <div class="skill-card">
+    <div class="icon">🐍</div>
+    <h3>Python</h3>
+    <p>Programming, Automation, Data Analysis, Web Development</p>
+</div>
+        </div>
+    </section>
+    
+    <!-- Projects Section (CSS Grid) -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+       
+                <div class="project-card">
+    <div class="project-img">🍽️</div>
+    <div class="project-info">
+        <h3>Restaurant Website</h3>
+        <p>
+            Static restaurant website showcasing menu items,
+            food categories, restaurant information and contact details.
+        </p>
+        <p><strong>Tech:</strong> HTML, CSS</p>
+        <a href="#" class="btn" style="margin-top: 10px;">View Project</a>
+    </div>
+</div>
+
+<div class="project-card">
+    <div class="project-img">📑</div>
+    <div class="project-info">
+        <h3>Citizen Service Portal</h3>
+        <p>
+            Static portal providing links for Jati, Aay, Niwas Certificate,
+            Aadhaar services and examination results for easy access.
+        </p>
+        <p><strong>Tech:</strong> HTML, CSS</p>
+        <a href="https://sumit-kumar12345.github.io/SUMITYADAV/" class="btn" style="margin-top: 10px;">View Project</a>
+    </div>
+</div>
+                        
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section (Form with JavaScript validation) -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <form class="contact-form" id="contactForm" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                    <div class="error-message" id="nameError">Please enter your name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                    <div class="error-message" id="emailError">Please enter a valid email</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Project inquiry">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" rows="5" placeholder="Tell me about your project..."></textarea>
+                    <div class="error-message" id="messageError">Please enter your message</div>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+            <div id="successMessage" style="text-align: center; margin-top: 20px; color: var(--success); display: none;">
+                ✅ Message sent successfully! I'll get back to you soon.
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 My Full Stack Portfolio. Built with HTML, CSS & JavaScript.</p>
+            <p>📧 sumitkumar@gmail.com | 📱 +91 7070355119</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript for Form Validation -->
+    <script>
+        function validateForm() {
+            // Reset error messages
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('messageError').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            let isValid = true;
+            
+            // Validate Name
+            let name = document.getElementById('name').value.trim();
+            if (name === "") {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Email
+            let email = document.getElementById('email').value.trim();
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === "" || !emailPattern.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Message
+            let message = document.getElementById('message').value.trim();
+            if (message === "") {
+                document.getElementById('messageError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // If valid, show success and reset form
+            if (isValid) {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('contactForm').reset();
+                return false; // Prevent actual form submission for demo
+            }
+            
+            return false; // Prevent form submission
+        }
+    </script>
+</body>
+</html>
